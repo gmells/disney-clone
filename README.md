@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Streamhouse (disney-clone)
 
-## Getting Started
+A streaming-site clone built with Next.js (App Router), as a learning project. It has:
 
-First, run the development server:
+- a home page with a featured title and rows by genre, "Recommended for you" (unwatched) and "Watch again" (watched);
+- a page for each title, with a Play button that plays the video and marks it as watched (`POST /api/seen`);
+- an optional [Hygraph](https://hygraph.com) back end. Without it the app shows built-in sample titles, so it runs with no account or keys.
+
+All sample titles are made up, and thumbnails are drawn with CSS gradients; no third-party artwork is included.
+
+## Run it
+
+Needs Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/gmells/disney-clone.git
+cd disney-clone
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other commands:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run build      # production build
+npm start          # serve the production build
+npm run lint       # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Use your own Hygraph project (optional)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+1. Copy `.env.example` to `.env.local` (git ignores it) and fill in `HYGRAPH_ENDPOINT` and `HYGRAPH_TOKEN`. Never commit the token.
+2. The Hygraph schema the app expects:
+   - **Video:** `title` (text), `slug` (text, unique), `description` (text), `tags` (text, list; e.g. family, adventure, animation, thriller, classic), `seen` (boolean), `thumbnail` (asset), `mp4` (asset).
+   - **Account** (optional): `username` (text, unique), `avatar` (asset). Set `HYGRAPH_ACCOUNT_USERNAME` to show it in the top bar.
+3. The token needs read access, plus update and publish on Video if you want "watched" to be saved.
